@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive Compiler Design Laboratory experiments." />
+  <title>Compiler Design Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">CD</span><span>Compiler Design <small>LABORATORY</small></span></a>
+    <span class="header-tag">Computer Engineering</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">INTERACTIVE LEARNING ENVIRONMENT</div>
+      <h1>Compiler Design <span>Laboratory</span></h1>
+      <p>Explore lab experiments, run algorithms, and understand how each step works.</p>
+    </section>
+
+    <section class="lab-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">EXPERIMENTS</div>
+        <button class="lab-link active" data-lab="1"><span>01</span><span><b>Caesar Cipher</b><small>Bitwise implementation</small></span><i>↗</i></button>
+        <button class="lab-link upcoming" disabled><span>02</span><span><b>Lab 02</b><small>Coming soon</small></span></button>
+        <button class="lab-link upcoming" disabled><span>03</span><span><b>Lab 03</b><small>Coming soon</small></span></button>
+        <button class="lab-link upcoming" disabled><span>04</span><span><b>Lab 04</b><small>Coming soon</small></span></button>
+        <div class="sidebar-note"><span class="status-dot"></span> Lab 01 is ready to run</div>
+      </aside>
+
+      <section class="workspace" id="lab-1">
+        <div class="workspace-head">
+          <div><div class="eyebrow">EXPERIMENT 01</div><h2>Caesar Cipher <span class="muted">with Bitwise Operations</span></h2></div>
+          <span class="pill">ACTIVE LAB</span>
+        </div>
+        <p class="intro">Encrypt or decrypt a message by shifting letters through the alphabet. Whitespace is removed before processing.</p>
+
+        <div class="mode-switch" role="tablist" aria-label="Cipher mode">
+          <button class="mode active" id="encrypt-tab" role="tab" aria-selected="true">Encrypt</button>
+          <button class="mode" id="decrypt-tab" role="tab" aria-selected="false">Decrypt</button>
+          <button class="mode" id="brute-tab" role="tab" aria-selected="false">Brute force</button>
+        </div>
+
+        <div class="input-panel">
+          <label for="message">INPUT MESSAGE</label>
+          <textarea id="message" rows="3" placeholder="Type a message, e.g. meet me after the toga party">meet me after the toga party</textarea>
+          <div class="input-bottom">
+            <span id="input-hint">Spaces are removed; letters are converted to uppercase.</span>
+            <span id="char-count">25 characters</span>
+          </div>
+          <div class="key-row" id="key-row">
+            <label for="key">SHIFT KEY</label>
+            <div class="key-control"><input id="key" type="number" min="0" max="25" value="3" /><span>0–25</span></div>
+          </div>
+          <div class="actions">
+            <button class="primary-btn" id="run-btn">Run encryption <span>→</span></button>
+            <button class="secondary-btn" id="clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <section class="output-panel" aria-live="polite">
+          <div class="output-top"><div><div class="eyebrow">RESULT</div><h3 id="result-title">Encrypted message</h3></div><button class="copy-btn" id="copy-btn" disabled>Copy result</button></div>
+          <div class="result-text" id="result">PHHWPHDIWHUWKHTRJDSDUWB</div>
+          <div class="result-meta" id="result-meta">Shift +3 · 24 letters processed</div>
+        </section>
+
+        <section class="explain-section">
+          <div class="section-heading"><div><div class="eyebrow">HOW IT WORKS</div><h3>Algorithm &amp; bitwise step</h3></div><span class="mini-tag">MODULO 26</span></div>
+          <div class="formula-grid">
+            <div class="formula-card"><span>ENCRYPTION</span><code>C(p) = (p + k) mod 26</code><p>Add the shift key, then wrap around the alphabet.</p></div>
+            <div class="formula-card"><span>DECRYPTION</span><code>D(c) = (c + 26 − k) mod 26</code><p>Move backwards by the shift key.</p></div>
+          </div>
+          <div class="bitwise-card">
+            <h4>Where the bitwise operator is used</h4>
+            <p>Because 26 is not a power of two, a simple bit mask cannot perform modulo 26. This implementation uses bitwise AND (<code>&amp;</code>) to create a conditional correction mask after adding or subtracting the key.</p>
+            <pre><code>// Encryption: sum is between 0 and 50
+const wrapped = sum - (26 &amp; -Number(sum &gt;= 26));
+
+// Decryption: diff is between -25 and 25
+const wrapped = diff + (26 &amp; -Number(diff &lt; 0));</code></pre>
+            <p class="small-note">The comparison becomes 0 or 1. Negating it with the bitwise operator produces 0 or -1; AND with 26 selects either 0 or 26. This performs the one required wrap correction.</p>
+          </div>
+        </section>
+
+        <section class="trace-section">
+          <div class="section-heading"><div><div class="eyebrow">TRANSPARENCY</div><h3>Character mapping &amp; binary trace</h3></div></div>
+          <p class="trace-intro">The first characters of the processed message are shown below. Select a row to inspect its numeric and 5-bit binary values.</p>
+          <div class="table-wrap">
+            <table><thead><tr><th>INPUT</th><th>VALUE</th><th>BINARY</th><th>OUTPUT</th><th>NEW VALUE</th></tr></thead><tbody id="trace-body"><tr><td>M</td><td>12</td><td>01100</td><td>P</td><td>15</td></tr></tbody></table>
+          </div>
+          <div class="trace-detail" id="trace-detail">Select a character row after running the cipher to see its calculation.</div>
+        </section>
+
+        <section class="mapping-section">
+          <div class="section-heading"><div><div class="eyebrow">REFERENCE</div><h3>Alphabet-to-number mapping</h3></div></div>
+          <div class="alphabet-grid" id="alphabet-grid"></div>
+        </section>
+
+        <section class="brute-section" id="brute-section" hidden>
+          <div class="section-heading"><div><div class="eyebrow">CRYPTANALYSIS</div><h3>All 26 possible shifts</h3></div></div>
+          <p class="trace-intro">A Caesar cipher has only 26 possible keys. Brute force tries every shift so a reader can inspect each candidate plaintext.</p>
+          <div class="table-wrap"><table><thead><tr><th>KEY</th><th>DECRYPTED CANDIDATE</th></tr></thead><tbody id="brute-body"></tbody></table></div>
+        </section>
+      </section>
+    </section>
+    <footer>Compiler Design Laboratory <span>·</span> Caesar Cipher Experiment</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
