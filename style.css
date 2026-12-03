@@ -1148,3 +1148,307 @@ footer span {
     }
 
 }
+
+/* =====================================
+   COMPLETED LAB NAVIGATION
+===================================== */
+
+.lab-selector {
+
+    display: flex;
+    gap: 12px;
+    margin: 25px 0 20px;
+    border-bottom: 1px solid #eee3df;
+    padding-bottom: 15px;
+    flex-wrap: wrap;
+
+}
+
+.lab-select {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    border: 1px solid #eee3df;
+    border-radius: 9px;
+
+    background: white;
+
+    color: #555;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+.lab-select span {
+
+    font-family: 'DM Mono', monospace;
+    color: #bd8877;
+
+}
+
+.lab-select:hover {
+
+    background: #fff8f5;
+
+}
+
+.lab-select.active {
+
+    background: #fff0e9;
+    border-color: #eabbaa;
+    color: #171717;
+
+}
+
+
+/* =====================================
+   HIDE INACTIVE LAB
+===================================== */
+
+.workspace[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =====================================
+   RAIL INFORMATION
+===================================== */
+
+.rail-info {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 16px;
+
+    background: #fff5f0;
+
+    border: 1px solid #f0d9d0;
+
+    border-radius: 10px;
+
+    margin-bottom: 18px;
+
+}
+
+.rail-info h3 {
+
+    margin: 6px 0 0;
+
+    font: 700 18px Manrope;
+
+}
+
+
+/* =====================================
+   RAIL VISUALIZATION
+===================================== */
+
+.rail-visual {
+
+    margin-top: 22px;
+
+    padding: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #eee3df;
+
+    border-radius: 10px;
+
+}
+
+.rail-row {
+
+    display: grid;
+
+    grid-template-columns: 65px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 14px;
+
+}
+
+.rail-row > span {
+
+    font: 500 9px 'DM Mono', monospace;
+
+    color: #bd8877;
+
+}
+
+.rail-row > div {
+
+    background: #fff0e9;
+
+    color: #171717;
+
+    padding: 12px;
+
+    border-radius: 7px;
+
+    font: 500 13px 'DM Mono', monospace;
+
+    overflow-wrap: anywhere;
+
+    min-height: 40px;
+
+}
+
+
+/* =====================================
+   RESPONSIVE NAVIGATION
+===================================== */
+
+@media(max-width: 480px) {
+
+    .lab-selector {
+
+        gap: 7px;
+
+    }
+
+    .lab-select {
+
+        padding: 10px 12px;
+
+        font-size: 11px;
+
+    }
+
+    .rail-row {
+
+        grid-template-columns: 55px minmax(0, 1fr);
+
+    }
+
+}
+
+/* =====================================
+   DARKER TEXT COLORS
+===================================== */
+
+/* Main headings */
+h1,
+h2,
+h3,
+h4,
+.workspace h2,
+.section-heading h3 {
+    color: #171717;
+}
+
+/* Highlighted heading text */
+h1 span,
+.muted {
+    color: #A85F4B;
+}
+
+/* General descriptions */
+.hero p,
+.intro,
+.formula-card p,
+.trace-intro {
+    color: #444444;
+}
+
+/* Labels */
+.input-panel label,
+.eyebrow {
+    color: #754638;
+}
+
+/* Mode tabs */
+.mode {
+    color: #444444;
+}
+
+.mode.active {
+    color: #713D30;
+    border-color: #B87560;
+}
+
+/* Buttons */
+.primary-btn {
+    color: #29201D;
+}
+
+.secondary-btn,
+.copy-btn {
+    color: #333333;
+}
+
+/* Results */
+.result-text {
+    color: #8C4938;
+}
+
+.result-meta {
+    color: #555555;
+}
+
+/* Formula and code */
+.formula-card code,
+.bitwise-card code {
+    color: #8C4938;
+}
+
+/* Tables */
+th {
+    color: #654438;
+}
+
+td {
+    color: #292929;
+}
+
+/* Rail visualization */
+.rail-row > span {
+    color: #754638;
+}
+
+.rail-row > div {
+    color: #29201D;
+}
+
+/* Alphabet mapping */
+.letter-cell b {
+    color: #292929;
+}
+
+.letter-cell span {
+    color: #555555;
+}
+
+/* Navigation */
+.lab-select {
+    color: #333333;
+}
+
+.lab-select.active {
+    color: #29201D;
+}
+
+.lab-select span {
+    color: #8C4938;
+}
+
+/* Footer */
+footer {
+    color: #555555;
+}

@@ -616,3 +616,389 @@ alphabet.split("").forEach((letter, index) => {
 // ======================================
 
 run();
+
+/* =====================================
+   LAB NAVIGATION
+===================================== */
+
+const labButtons = document.querySelectorAll(".lab-select");
+
+labButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const target = button.dataset.target;
+
+        document.querySelectorAll(".workspace").forEach(lab => {
+            lab.hidden = lab.id !== target;
+        });
+
+        labButtons.forEach(btn => {
+            btn.classList.toggle("active", btn === button);
+        });
+
+    });
+
+});
+
+
+/* =====================================
+   LAB 02: RAIL FENCE CIPHER
+   FIXED RAILS = 2
+===================================== */
+
+const railMessage = document.getElementById("rail-message");
+
+const railResult = document.getElementById("rail-result");
+
+const railResultTitle = document.getElementById("rail-result-title");
+
+const railResultMeta = document.getElementById("rail-result-meta");
+
+const railCopyBtn = document.getElementById("rail-copy-btn");
+
+const railRunBtn = document.getElementById("rail-run-btn");
+
+const railTraceBody = document.getElementById("rail-trace-body");
+
+const railRow1 = document.getElementById("rail-row-1");
+
+const railRow2 = document.getElementById("rail-row-2");
+
+const railCharCount = document.getElementById("rail-char-count");
+
+let railMode = "encrypt";
+
+let railLatestResult = "";
+
+
+/* =====================================
+   CLEAN INPUT
+===================================== */
+
+function cleanRailInput(text) {
+
+    return text.replace(/\s/g, "").toUpperCase();
+
+}
+
+
+/* =====================================
+   RAIL FENCE ENCRYPTION
+===================================== */
+
+function encryptRailFence(text) {
+
+    let row1 = "";
+
+    let row2 = "";
+
+    const rows = [];
+
+    for (let i = 0; i < text.length; i++) {
+
+        if (i % 2 === 0) {
+
+            row1 += text[i];
+
+            rows.push({
+                position: i + 1,
+                character: text[i],
+                row: 1
+            });
+
+        } else {
+
+            row2 += text[i];
+
+            rows.push({
+                position: i + 1,
+                character: text[i],
+                row: 2
+            });
+
+        }
+
+    }
+
+    return {
+        output: row1 + row2,
+        row1,
+        row2,
+        rows
+    };
+
+}
+
+
+/* =====================================
+   RAIL FENCE DECRYPTION
+===================================== */
+
+function decryptRailFence(text) {
+
+    const mid = Math.ceil(text.length / 2);
+
+    const row1 = text.slice(0, mid);
+
+    const row2 = text.slice(mid);
+
+    let output = "";
+
+    const rows = [];
+
+    let index1 = 0;
+
+    let index2 = 0;
+
+    for (let i = 0; i < text.length; i++) {
+
+        if (i % 2 === 0) {
+
+            const char = row1[index1];
+
+            output += char;
+
+            rows.push({
+                position: i + 1,
+                character: char,
+                row: 1
+            });
+
+            index1++;
+
+        } else {
+
+            const char = row2[index2];
+
+            output += char;
+
+            rows.push({
+                position: i + 1,
+                character: char,
+                row: 2
+            });
+
+            index2++;
+
+        }
+
+    }
+
+    return {
+        output,
+        row1,
+        row2,
+        rows
+    };
+
+}
+
+
+/* =====================================
+   DISPLAY RAIL TRACE
+===================================== */
+
+function renderRailTrace(rows) {
+
+    railTraceBody.innerHTML = "";
+
+    rows.forEach(item => {
+
+        const tr = document.createElement("tr");
+
+        const position = document.createElement("td");
+
+        const character = document.createElement("td");
+
+        const row = document.createElement("td");
+
+        position.textContent = item.position;
+
+        character.textContent = item.character;
+
+        row.textContent = "Row " + item.row;
+
+        tr.append(position, character, row);
+
+        railTraceBody.appendChild(tr);
+
+    });
+
+    if (!rows.length) {
+
+        const tr = document.createElement("tr");
+
+        const td = document.createElement("td");
+
+        td.colSpan = 3;
+
+        td.textContent = "Enter a message to see the character arrangement.";
+
+        tr.appendChild(td);
+
+        railTraceBody.appendChild(tr);
+
+    }
+
+}
+
+
+/* =====================================
+   RUN RAIL FENCE CIPHER
+===================================== */
+
+function runRailFence() {
+
+    const text = cleanRailInput(railMessage.value);
+
+    let result;
+
+    if (railMode === "encrypt") {
+
+        result = encryptRailFence(text);
+
+        railResultTitle.textContent = "Encrypted message";
+
+        railRunBtn.innerHTML = "Run encryption →";
+
+    } else {
+
+        result = decryptRailFence(text);
+
+        railResultTitle.textContent = "Decrypted message";
+
+        railRunBtn.innerHTML = "Run decryption →";
+
+    }
+
+    railLatestResult = result.output;
+
+    railResult.textContent = result.output || "Your result will appear here";
+
+    railResultMeta.textContent =
+        `2 Rails · ${text.length} characters processed`;
+
+    railCopyBtn.disabled = !result.output;
+
+    railCharCount.textContent =
+        `${text.length} characters after whitespace removal`;
+
+    railRow1.textContent =
+        result.row1.split("").join(" ") || "—";
+
+    railRow2.textContent =
+        result.row2.split("").join(" ") || "—";
+
+    renderRailTrace(result.rows);
+
+}
+
+
+/* =====================================
+   RAIL FENCE MODE SWITCH
+===================================== */
+
+function setRailMode(mode) {
+
+    railMode = mode;
+
+    document.getElementById("rail-encrypt-tab")
+        .classList.toggle("active", mode === "encrypt");
+
+    document.getElementById("rail-decrypt-tab")
+        .classList.toggle("active", mode === "decrypt");
+
+    runRailFence();
+
+}
+
+
+document.getElementById("rail-encrypt-tab")
+    .addEventListener("click", () => {
+
+        setRailMode("encrypt");
+
+    });
+
+
+document.getElementById("rail-decrypt-tab")
+    .addEventListener("click", () => {
+
+        setRailMode("decrypt");
+
+    });
+
+
+/* =====================================
+   RAIL FENCE BUTTON
+===================================== */
+
+railRunBtn.addEventListener("click", runRailFence);
+
+
+/* =====================================
+   RAIL FENCE CLEAR
+===================================== */
+
+document.getElementById("rail-clear-btn")
+    .addEventListener("click", () => {
+
+        railMessage.value = "";
+
+        runRailFence();
+
+        railMessage.focus();
+
+    });
+
+
+/* =====================================
+   RAIL FENCE CHARACTER COUNT
+===================================== */
+
+railMessage.addEventListener("input", () => {
+
+    const count = cleanRailInput(railMessage.value).length;
+
+    railCharCount.textContent =
+        `${count} characters after whitespace removal`;
+
+});
+
+
+/* =====================================
+   RAIL FENCE COPY RESULT
+===================================== */
+
+railCopyBtn.addEventListener("click", async () => {
+
+    if (!railLatestResult) return;
+
+    try {
+
+        await navigator.clipboard.writeText(railLatestResult);
+
+        railCopyBtn.textContent = "Copied!";
+
+        setTimeout(() => {
+
+            railCopyBtn.textContent = "Copy result";
+
+        }, 1300);
+
+    } catch {
+
+        railCopyBtn.textContent = "Select result to copy";
+
+    }
+
+});
+
+
+/* =====================================
+   INITIAL RAIL FENCE DEMONSTRATION
+===================================== */
+
+runRailFence();
+

@@ -8,7 +8,7 @@
 
     <meta name="description" content="Interactive Information Security Laboratory experiments." />
 
-    <title>Information Security Laboratory</title>
+    <title>Information Security Lab</title>
 
     <link rel="stylesheet" href="style.css" />
 </head>
@@ -24,7 +24,7 @@
 
             <span>
                 INFORMATION SECURITY
-                <small>LABORATORY</small>
+                <small>LAB</small>
             </span>
 
         </a>
@@ -42,20 +42,34 @@
         <section class="hero">
 
             <div class="eyebrow">
-                INTERACTIVE LEARNING ENVIRONMENT
+                SUSHIL NEPAL
             </div>
 
             <h1>
                 Information Security
-                <span>Laboratory</span>
+                <span>Lab</span>
             </h1>
 
             <p>
-                Explore laboratory experiments, run algorithms,
-                and understand how each step works.
+                COMP 485
             </p>
 
         </section>
+
+
+<nav class="lab-selector">
+
+    <button class="lab-select active" data-target="lab-1">
+        <span> LAB 01</span>
+        Caesar Cipher
+    </button>
+
+    <button class="lab-select" data-target="lab-2">
+        <span>LAB 02</span>
+        Rail Fence Cipher
+    </button>
+
+</nav>
 
 
         <!-- MAIN WORKSPACE -->
@@ -141,7 +155,7 @@
                     <textarea
                         id="message"
                         rows="3"
-                        placeholder="Type a message, e.g. meet me after the toga party">meet me after the toga party</textarea>
+                        placeholder="Type a message, e.g. meet me after the Yoga party">meet me after the toga party</textarea>
 
 
                     <div class="input-bottom">
@@ -476,17 +490,268 @@ const wrapped = diff + (26 &amp; -Number(diff &lt; 0));</code></pre>
 
             </section>
 
+<!-- =====================================
+     LAB 02: RAIL FENCE CIPHER
+===================================== -->
+
+<section class="workspace" id="lab-2" hidden>
+
+    <div class="workspace-head">
+
+        <div>
+            <div class="eyebrow">EXPERIMENT 02</div>
+
+            <h2>
+                Rail Fence Cipher
+                <span class="muted">with 2 Rails</span>
+            </h2>
+        </div>
+
+        <span class="pill">ACTIVE LAB</span>
+
+    </div>
+
+    <p class="intro">
+        Encrypt or decrypt a message using the Rail Fence
+        transposition technique. Characters are arranged
+        alternately in two rows and then read row by row.
+    </p>
+
+
+    <!-- FIXED ROW INFORMATION -->
+
+    <div class="rail-info">
+
+        <div>
+            <span class="eyebrow">NUMBER OF RAILS</span>
+            <h3>2 Rows</h3>
+        </div>
+
+        <span class="mini-tag">FIXED VALUE</span>
+
+    </div>
+
+
+    <!-- MODE SWITCH -->
+
+    <div class="mode-switch">
+
+        <button class="mode active" id="rail-encrypt-tab">
+            Encrypt
+        </button>
+
+        <button class="mode" id="rail-decrypt-tab">
+            Decrypt
+        </button>
+
+    </div>
+
+
+    <!-- INPUT -->
+
+    <div class="input-panel">
+
+        <label for="rail-message">INPUT MESSAGE</label>
+
+        <textarea
+            id="rail-message"
+            rows="3"
+            placeholder="Enter your message here..."
+        >HELLOWORLD</textarea>
+
+        <div class="input-bottom">
+            <span>Spaces are removed and letters are converted to uppercase.</span>
+            <span id="rail-char-count">10 characters</span>
+        </div>
+
+        <div class="rail-visual">
+
+            <div class="eyebrow">RAIL CONFIGURATION</div>
+
+            <div class="rail-row">
+                <span>ROW 1</span>
+                <div id="rail-row-1">H L O O L</div>
+            </div>
+
+            <div class="rail-row">
+                <span>ROW 2</span>
+                <div id="rail-row-2">E L W R D</div>
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="primary-btn" id="rail-run-btn">
+                Run encryption →
+            </button>
+
+            <button class="secondary-btn" id="rail-clear-btn">
+                Clear
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <section class="output-panel" aria-live="polite">
+
+        <div class="output-top">
+
+            <div>
+                <div class="eyebrow">RESULT</div>
+                <h3 id="rail-result-title">Encrypted message</h3>
+            </div>
+
+            <button class="copy-btn" id="rail-copy-btn" disabled>
+                Copy result
+            </button>
+
+        </div>
+
+        <div class="result-text" id="rail-result">
+            HLOOLELWRD
+        </div>
+
+        <div class="result-meta" id="rail-result-meta">
+            2 Rails · 10 characters processed
+        </div>
+
+    </section>
+
+
+    <!-- ALGORITHM EXPLANATION -->
+
+    <section class="explain-section">
+
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">HOW IT WORKS</div>
+                <h3>Algorithm &amp; implementation</h3>
+            </div>
+            <span class="mini-tag">2 RAILS</span>
+        </div>
+
+        <div class="formula-grid">
+
+            <div class="formula-card">
+                <span>ENCRYPTION</span>
+                <code>Even positions + Odd positions</code>
+                <p>
+                    Characters at even indexes are placed in
+                    the first row, and odd indexes in the second.
+                    The rows are then combined.
+                </p>
+            </div>
+
+            <div class="formula-card">
+                <span>DECRYPTION</span>
+                <code>Interleave Row 1 and Row 2</code>
+                <p>
+                    Divide the ciphertext into two rows and
+                    alternate their characters to reconstruct
+                    the original message.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="bitwise-card">
+
+            <h4>Encryption algorithm</h4>
+
+            <pre><code>function encryptRailFence(text) {
+    let row1 = "";
+    let row2 = "";
+
+    for (let i = 0; i &lt; text.length; i++) {
+        if (i % 2 === 0) {
+            row1 += text[i];
+        } else {
+            row2 += text[i];
+        }
+    }
+
+    return row1 + row2;
+}</code></pre>
+
+            <h4>Decryption algorithm</h4>
+
+            <pre><code>function decryptRailFence(text) {
+    const mid = Math.ceil(text.length / 2);
+
+    const row1 = text.slice(0, mid);
+    const row2 = text.slice(mid);
+
+    let result = "";
+
+    for (let i = 0; i &lt; mid; i++) {
+        result += row1[i];
+
+        if (i &lt; row2.length) {
+            result += row2[i];
+        }
+    }
+
+    return result;
+}</code></pre>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHARACTER MAPPING -->
+
+    <section class="trace-section">
+
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">TRANSPARENCY</div>
+                <h3>Character arrangement</h3>
+            </div>
+        </div>
+
+        <p class="trace-intro">
+            See how each character is assigned to one of the
+            two rails during encryption.
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>POSITION</th>
+                        <th>CHARACTER</th>
+                        <th>ROW</th>
+                    </tr>
+                </thead>
+
+                <tbody id="rail-trace-body"></tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</section>
+
+
         </section>
 
 
         <!-- FOOTER -->
         <footer>
 
-            Information Security Laboratory
+            Information Security Lab
 
             <span>·</span>
 
-            Caesar Cipher Experiment
+            SUSHIL NEPAL
 
         </footer>
 
